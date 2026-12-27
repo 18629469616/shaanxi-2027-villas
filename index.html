@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 元旦陕西自驾温泉别墅候选清单</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --sub: #6e6e73;
+    --line: #e5e5ea;
+    --accent: #0f62fe;
+    --accent-soft: #eef4ff;
+    --warm: #c2410c;
+    --warm-soft: #fff3ed;
+    --ok: #15803d;
+    --ok-soft: #ecfdf3;
+    --warn: #b45309;
+    --warn-soft: #fef6e7;
+    --bad: #b91c1c;
+    --bad-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 12px 48px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1b2a4a 0%, #2b4c7e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 18px 18px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .hero .sub { font-size: 13px; opacity: 0.9; margin: 0 0 12px; }
+  .hero .callout {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(245,245,247,0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px 0 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .ctrl-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ctrl-row-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label {
+    font-size: 12px;
+    color: var(--sub);
+    font-weight: 600;
+    min-width: 34px;
+    flex-shrink: 0;
+  }
+  .seg {
+    display: inline-flex;
+    background: #f0f1f4;
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: #3a3a3c;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 1px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #3a3a3c;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 6px;
+    font-size: 12px;
+    color: var(--sub);
+    gap: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .ctrl-card { gap: 10px; }
+    .ctrl-row-top { flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card.featured {
+    border: 1.5px solid #93c5fd;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .b-idx { background: #1d1d1f; color: #fff; }
+  .b-top { background: var(--warm-soft); color: var(--warm); }
+  .b-ok { background: var(--ok-soft); color: var(--ok); }
+  .b-plat { background: var(--accent-soft); color: var(--accent); }
+  .b-left { background: var(--warn-soft); color: var(--warn); }
+  .b-score { background: #f2f4f7; color: #344054; }
+  .title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .room-name { margin: 2px 0 0; font-size: 13px; color: var(--sub); font-weight: 500; }
+
+  .price-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .pp-main {
+    display: flex;
+    flex-direction: column;
+  }
+  .pp-label { font-size: 11px; color: var(--sub); }
+  .pp-num { font-size: 24px; font-weight: 800; color: var(--warm); line-height: 1.15; letter-spacing: -0.3px; }
+  .pp-num small { font-size: 13px; font-weight: 600; color: var(--sub); margin-left: 2px; }
+  .total-side { text-align: right; }
+  .total-num { font-size: 15px; font-weight: 700; color: var(--text); }
+  .price-note { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.3; }
+
+  .pp-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pp-pill {
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 4px;
+    font-size: 12px;
+    color: var(--sub);
+    background: #fff;
+  }
+  .pp-pill strong { display: block; font-size: 13px; color: var(--text); }
+  .pp-pill.active {
+    border-color: var(--warm);
+    background: var(--warm-soft);
+    color: var(--warm);
+  }
+  .pp-pill.active strong { color: var(--warm); }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 13px;
+    color: #3a3a3c;
+  }
+  .kv div span.k { color: var(--sub); font-weight: 600; margin-right: 4px; }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag {
+    font-size: 11.5px;
+    background: #f2f3f5;
+    color: #374151;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    text-align: center;
+    font-family: inherit;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:active { opacity: 0.88; }
+  .btn-ghost {
+    flex: 0 0 auto;
+    background: #f0f1f4;
+    color: #1d1d1f;
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .section {
+    margin-top: 22px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .section h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .list-item {
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f2;
+    font-size: 13px;
+  }
+  .list-item:first-of-type { border-top: 0; padding-top: 2px; }
+  .list-item:last-of-type { padding-bottom: 2px; }
+  .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .list-title { font-weight: 700; color: var(--text); }
+  .list-meta { color: var(--sub); font-size: 12.5px; margin-top: 2px; line-height: 1.45; }
+  .pill-bad { background: var(--bad-soft); color: var(--bad); font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+
+  .footer-bar {
+    margin-top: 18px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .copy-btn {
+    width: 100%;
+    max-width: 360px;
+    background: #1d1d1f;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-btn.done { background: var(--ok); }
+  .foot-note { font-size: 12px; color: var(--sub); margin: 10px 0 0; line-height: 1.5; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(29,29,31,0.92);
+    color: #fff;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>2027 元旦陕西自驾温泉别墅候选清单</h1>
+    <p class="sub">2027.01.01 出发 · 01.03 返西安 · 实时查价核验（核验时间：2026-12-27）</p>
+    <div class="callout">
+      <strong>省流结论：</strong>以下 10 套主推房源均为整栋 / 整套独占，实测 <strong>4 / 5 / 6 人整栋同价（无加人费）</strong>，人越多越划算。元旦热门独栋大多<strong>仅剩最后 1 套</strong>，支持免费取消的建议先锁房再定人数。点击按钮可直接跳转对应平台预订页（Trip.com 自动带入你当前选的人数和日期）。
+    </div>
+  </header>
+
+  <section class="controls" aria-label="筛选与人均计算">
+    <div class="ctrl-card">
+      <div class="ctrl-row-top">
+        <div class="ctrl-row">
+          <span class="ctrl-label">人数</span>
+          <div class="seg" id="guestSeg">
+            <button type="button" data-guests="4">4 人</button>
+            <button type="button" data-guests="5">5 人</button>
+            <button type="button" data-guests="6" class="active">6 人</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">方案</span>
+          <div class="seg" id="nightSeg">
+            <button type="button" data-nights="1">住一晚 (1.1–1.2)</button>
+            <button type="button" data-nights="2" class="active">住两晚 (1.1–1.3)</button>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl-row" style="justify-content:space-between;">
+        <div class="chips" id="regionChips">
+          <button type="button" class="chip active" data-region="all">全部区域</button>
+          <button type="button" class="chip" data-region="taibai">太白山</button>
+          <button type="button" class="chip" data-region="suburb">西安近郊</button>
+          <button type="button" class="chip" data-region="south">商洛 &amp; 汉中</button>
+        </div>
+        <div class="seg" id="sortSeg">
+          <button type="button" data-sort="rec" class="active">综合推荐</button>
+          <button type="button" data-sort="price">低价优先</button>
+        </div>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <span id="summaryText">共 10 套可订主推房源 · 当前按 6 人 / 住两晚 计算人均</span>
+      <span>币种：CNY</span>
+    </div>
+  </section>
+
+  <main class="grid" id="cardGrid"></main>
+
+  <section class="section">
+    <h2>次选备选（有短板 / 无私汤 / 人数受限）</h2>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">太白山·青溪苑民宿（4卧160㎡院落大私汤+炭火烧烤）</span>
+        <a href="https://hk.trip.com/hotels/detail/?hotelId=112797737&checkIn=2027-01-01&checkOut=2027-01-03&adult=4&children=0&crn=1&curr=CNY" target="_blank" rel="noopener">Trip.com 查看 ↗</a>
+      </div>
+      <div class="list-meta">7.2分 · 2晚含税 ¥3,856（1晚税前 ¥1,819）· 近期评价反映泡池清洁和深夜热水问题，排在春不晚/山岚之后。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">太白山·康之洋私汤别墅（3卧168㎡下叠私汤+麻将）</span>
+        <a href="https://hk.trip.com/hotels/detail/?hotelId=119744664&checkIn=2027-01-01&checkOut=2027-01-03&adult=4&children=0&crn=1&curr=CNY" target="_blank" rel="noopener">Trip.com 查看 ↗</a>
+      </div>
+      <div class="list-meta">6.6分 · 1晚含税 ¥1,954 / 2晚含税 ¥3,908 · 近期多条卫生与入住延迟差评，慎选。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">【町说·遇山】中南无山居 3室180㎡ 联排私汤+麻将+桌游</span>
+        <a href="https://www.muniao.com/room/1380025.html" target="_blank" rel="noopener">木鸟查看 ↗</a>
+      </div>
+      <div class="list-meta">1晚 ¥5,000 / 2晚 ¥10,000 · 溢价偏高，性价比不如春不晚或昕舍。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">西安新福缘民宿（天窗私汤三居 110㎡）</span>
+        <a href="https://www.trip.com/hotels/detail/?hotelId=72673093&checkIn=2027-01-01&checkOut=2027-01-03&adult=4&children=0&crn=1&curr=CNY&locale=zh-HK" target="_blank" rel="noopener">Trip.com 查看 ↗</a>
+      </div>
+      <div class="list-meta"><span class="pill-warn">仅限4人</span> 2晚含税 ¥2,172 · 上限 4 人，5–6 人无法单套入住。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">蓝田归来·璞宿客栈（汤峪 7卧500㎡ 整院）</span>
+        <a href="https://www.trip.com/hotels/detail/?hotelId=69074451&checkIn=2027-01-01&checkOut=2027-01-03&adult=4&children=0&crn=1&curr=CNY&locale=zh-HK" target="_blank" rel="noopener">Trip.com 查看 ↗</a>
+      </div>
+      <div class="list-meta">1晚含税 ¥806 / 2晚含税 ¥1,612 · 无院内私汤，步行 &lt;100m 可去汤峪碧水湾温泉。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">西安未央 [威登] 450㎡ 独栋轰趴（KTV/电竞/影院）</span>
+        <a href="https://www.muniao.com/room/952106.html" target="_blank" rel="noopener">木鸟查看 ↗</a>
+      </div>
+      <div class="list-meta">1晚 ¥4,188 / 2晚 ¥8,376 · 无屋内私汤，电费超 50 度另收 ¥1.5/度，押金 ¥1,000。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>避坑 / 已售罄 / 需登录查看价格</h2>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">西安临潼·贤居苑温泉度假别墅</span>
+        <span class="pill-bad">避坑 · 私汤停用</span>
+      </div>
+      <div class="list-meta">虽可订（1晚税前 ¥5,555 / 2晚含税 ¥11,776），但平台公告 <strong>2026.07.19–2027.12.31 管道维护，客房内私汤泡池不可用</strong>，仅含室外公共温泉票。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">西安临潼悦椿温泉酒店</span>
+        <span class="pill-bad">已售罄 · 限4人</span>
+      </div>
+      <div class="list-meta">官网与 Trip.com 均已核实：多卧套房（悦宫/皇朝）最大仅限 4 人，且元旦已售罄，仅能拆订双床房。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">以下热门房源已核实元旦售罄 / 暂不接受预订</span>
+        <span class="pill-bad">不可订</span>
+      </div>
+      <div class="list-meta"><strong>太白山：</strong>喜悦私汤、无山居私汤美宿（大户型售罄）、无山居·太漫漫、少年游、云鼎悠山、青澜·山涧。<br><strong>西安周边：</strong>悠享山墅（长安子午）、伴山·若水（秦岭/鄠邑）、BIG HOUSE 骊语阁（临潼）。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">途家 · 南山闲舍（长安南五台旁 500㎡ 5居私汤+泳池+麻将）</span>
+        <a href="https://m.tujia.com/detail/71257288.htm" target="_blank" rel="noopener">打开途家核价 ↗</a>
+      </div>
+      <div class="list-meta"><span class="pill-warn">需登录看价</span> 房态可查，未登录状态将元旦价格屏蔽为 ¥3???/晚，感兴趣可自行打开途家登录后确认。</div>
+    </div>
+    <div class="list-item">
+      <div class="list-head">
+        <span class="list-title">临潼区人才交流中心温泉度假酒店（6卧/12床私汤+私泳池独栋）</span>
+        <a href="https://www.trip.com/hotels/detail/?hotelId=436570&checkIn=2027-01-01&checkOut=2027-01-03&adult=4&children=0&crn=1&curr=CNY&locale=zh-HK" target="_blank" rel="noopener">打开 Trip.com ↗</a>
+      </div>
+      <div class="list-meta"><span class="pill-warn">需登录看价</span> 显示剩 1 栋可订，但价格锁为会员价（CNY ?）。携程国内站同样因强跳登录未做直显报价，其同源库存已通过 Trip.com 核查；美团/飞猪及商洛北斗山居/花间境·林隐暂未核价。</div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <button type="button" class="copy-btn" id="copyShareBtn">复制微信群分享文案（含当前链接）</button>
+    <p class="foot-note">
+      提示：Trip.com 部分“1晚含税价”页面仅直显税前价时，已按同一房源两晚总价同税率（约 ×1.06）折算并注明；房态与价格以跳转后的实时预订页为准。<br>
+      零外部 CDN 纯静态页面 · 适配手机微信直接秒开 · 核验日期：2026-12-27
+    </p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+const VILLAS = [
+  {
+    idx: "1",
+    featured: true,
+    name: "太白山春不晚私汤民宿",
+    room: "野隐迟间三居庭院别墅（另有 165㎡ 蒔花慢塢）",
+    platform: "Trip.com",
+    score: "9.4分 / 77评",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·太白山（约1.5h）",
+    spec: "3卧3卫 · 3张特大床 · 207㎡ · 上限6人 · 整栋庭院",
+    tags: ["独立庭院私汤", "免费自动麻将", "电火锅/露台烧烤", "围炉煮茶", "完整厨房", "地暖", "充电桩", "可带宠"],
+    policy: "无早 · 无押金 · 2026-12-29 01:00 前免费取消",
+    stock: "剩 1 栋",
+    badge: "综合首选",
+    p1: 2032, p1Note: "含税总价（税前 ¥1,917）",
+    p2: 3920, p2Note: "含税总价（税前 ¥1,849/晚）",
+    tripHost: "hk.trip.com",
+    tripHotelId: "121045843",
+    tripLocale: ""
+  },
+  {
+    idx: "2A",
+    featured: true,
+    name: "太白山·山岚私汤民宿",
+    room: "乐居中叠私汤三居室",
+    platform: "Trip.com",
+    score: "9.7分 / 49评",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·太白山（约1.5h）",
+    spec: "3卧2卫 · 3张大床 · 162㎡ · 上限6人 · 叠墅整层",
+    tags: ["私汤不限次", "含6份早餐", "每日下午茶", "欢迎水果/迷你吧", "24h管家", "可借火锅具"],
+    policy: "押金 ¥500 · 不可带宠 · 2027-01-01 18:00 前免费取消",
+    stock: "剩 1 套",
+    badge: "口碑最高 9.7分",
+    p1: 2014, p1Note: "税前 ¥1,900（按两晚同税率折合含税约 ¥2,014）",
+    p2: 4028, p2Note: "含税总价（税前 ¥1,900/晚）",
+    tripHost: "hk.trip.com",
+    tripHotelId: "121014350",
+    tripLocale: ""
+  },
+  {
+    idx: "2B",
+    featured: false,
+    name: "太白山·山岚私汤民宿",
+    room: "中式庭院私汤套房（大户型升级）",
+    platform: "Trip.com",
+    score: "9.7分 / 49评",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·太白山（约1.5h）",
+    spec: "3卧3卫 · 3张大床 · 180㎡ · 上限6人 · 庭院大套",
+    tags: ["私汤不限次", "中式庭院/茶室", "含6份早餐", "每日下午茶", "每日迷你吧", "24h管家"],
+    policy: "押金 ¥500 · 不可带宠 · 2027-01-01 18:00 前免费取消",
+    stock: "剩 1 套",
+    badge: "品质庭院",
+    p1: 3407, p1Note: "税前 ¥3,214（按两晚同税率折合含税约 ¥3,407）",
+    p2: 6814, p2Note: "含税总价（税前 ¥3,214/晚）",
+    tripHost: "hk.trip.com",
+    tripHotelId: "121014350",
+    tripLocale: ""
+  },
+  {
+    idx: "3",
+    featured: false,
+    name: "太白熙岸汤舍·临河私家温泉独院",
+    room: "3室1厅临河山景独院",
+    platform: "木鸟民宿",
+    score: "整租独院",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·太白山（约1.5h）",
+    spec: "3室1厅2独卫 · 2双人+1双层床 · 230㎡ · 上限6人 · 整租",
+    tags: ["临河私家温泉", "麻将机", "提供烧烤炉", "观景露台", "厨房", "可带宠"],
+    policy: "押金 ¥500 · 烧烤炉/餐具用完未洗收 ¥200 清洁费",
+    stock: "可订",
+    badge: "",
+    p1: 2399, p1Note: "木鸟直显整套总价",
+    p2: 4798, p2Note: "木鸟直显整套总价（¥2,399/晚 × 2）",
+    url: "https://www.muniao.com/room/1381260.html"
+  },
+  {
+    idx: "4",
+    featured: false,
+    name: "「昕舍·太白山4」泉韵药浴私汤庭院别墅",
+    room: "中南无山居独栋（另有同价「昕舍5」云烟别墅）",
+    platform: "木鸟民宿",
+    score: "独栋别墅",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·中南无山居（约1.5h）",
+    spec: "3室3厅3独卫 · 3张床 · 200㎡ · 上限6人 · 独栋独占",
+    tags: ["天然硫磺温泉", "可定制药浴", "麻将机", "投影(昕舍4)", "茶席客厅", "厨房", "可带宠"],
+    policy: "免押金 · 1月3日起回落至 ¥2,800/晚",
+    stock: "可订",
+    badge: "硫磺私汤",
+    p1: 4200, p1Note: "木鸟直显整套总价",
+    p2: 8400, p2Note: "木鸟直显整套总价（¥4,200/晚 × 2）",
+    url: "https://www.muniao.com/room/1378505.html",
+    extraUrl: "https://www.muniao.com/room/1378507.html",
+    extraLabel: "看昕舍5"
+  },
+  {
+    idx: "5",
+    featured: false,
+    name: "太白山凤凰温泉酒店·美庐1汤院",
+    room: "度假村独栋 4卧5卫汤院",
+    platform: "Trip.com",
+    score: "7.8分 / 122评",
+    region: "taibai",
+    regionLabel: "宝鸡眉县·太白山脚下（约1.5h）",
+    spec: "4卧5卫 · 2大+4单 · 上限8人 · 度假村独栋汤院",
+    tags: ["含8份早餐", "含8张凤凰温泉票", "私家汤院", "管家服务", "桑拿/SPA", "免费停车"],
+    policy: "2027-01-01 18:00 前免费取消",
+    stock: "剩 1 栋",
+    badge: "酒店顶配",
+    p1: 8314, p1Note: "含税总价（税前 ¥7,843）",
+    p2: 16628, p2Note: "含税总价（税前 ¥7,843/晚）",
+    tripHost: "hk.trip.com",
+    tripHotelId: "1419671",
+    tripLocale: ""
+  },
+  {
+    idx: "6",
+    featured: true,
+    name: "福来花开民宿（茯茶镇店）",
+    room: "私汤棋牌三居别墅（耆老 / 桑落）",
+    platform: "Trip.com",
+    score: "景区私汤",
+    region: "suburb",
+    regionLabel: "咸阳泾阳·茯茶镇（约50min）",
+    spec: "3卧3独卫 · 2大+2单 · 96㎡ · 上限6人 · 整套私汤别墅",
+    tags: ["私汤温泉", "棋牌麻将室", "露台", "免费停车", "距西安近"],
+    policy: "免费取消 · 空间偏紧凑但3卧3卫独立",
+    stock: "剩 1 套",
+    badge: "近郊高性价比",
+    p1: 1395, p1Note: "税前 ¥1,316（按两晚同税率折合含税约 ¥1,395）",
+    p2: 2790, p2Note: "含税总价（税前 ¥1,316/晚）",
+    tripHost: "www.trip.com",
+    tripHotelId: "110708220",
+    tripLocale: "&locale=zh-HK"
+  },
+  {
+    idx: "7",
+    featured: false,
+    name: "听山民宿整院（东大温泉片区）",
+    room: "7室2厅联排整院预订",
+    platform: "木鸟民宿",
+    score: "整院大宅",
+    region: "suburb",
+    regionLabel: "西安长安区·秦岭东大（约50min）",
+    spec: "7室2厅9独卫 · 9张床 · 360㎡ · 上限16人 · 联排整院",
+    tags: ["标称可免费泡温泉*", "麻将机", "自助烧烤", "全套厨房", "露台", "可带宠"],
+    policy: "押金 ¥500 · *下单前请确认温泉为院内私汤还是周边公汤",
+    stock: "可订",
+    badge: "超值大院",
+    p1: 1300, p1Note: "木鸟直显整套总价",
+    p2: 2600, p2Note: "木鸟直显整套总价（¥1,300/晚 × 2）",
+    url: "https://www.muniao.com/room/950485.html"
+  },
+  {
+    idx: "8",
+    featured: false,
+    name: "柞水阳坡院子（终南山寨）",
+    room: "松云山舍四室小院（另有 5卧童话小院 两晚含税 ¥9,916）",
+    platform: "Trip.com",
+    score: "网红院落",
+    region: "south",
+    regionLabel: "商洛柞水·牛背梁旁（约1.5h）",
+    spec: "4室 · 3大+1双 · 160㎡ · 上限8人 · 整栋小院",
+    tags: ["含早餐", "棋牌室", "茶室", "24h管家", "园区温泉配套*"],
+    policy: "*院内配置为浴缸，温泉为园区/周边林隐温泉配套",
+    stock: "剩 1 院",
+    badge: "",
+    p1: 3296, p1Note: "含税总价（税前 ¥3,109）",
+    p2: 6592, p2Note: "含税总价（税前 ¥3,109/晚）",
+    tripHost: "www.trip.com",
+    tripHotelId: "27692753",
+    tripLocale: "&locale=zh-HK"
+  },
+  {
+    idx: "9",
+    featured: false,
+    name: "洛南音乐酒店",
+    room: "温泉山居整栋（另有 7卧花海温泉阁 两晚含税 ¥7,060）",
+    platform: "Trip.com",
+    score: "整栋山居",
+    region: "south",
+    regionLabel: "商洛洛南·音乐小镇（约1.5h）",
+    spec: "7张大床 · 500㎡ · 上限7人 · 整栋山居",
+    tags: ["温泉山居/泡池", "茶空间", "含自助早餐", "乒乓球室", "多功能厅"],
+    policy: "人均友好，适合想每人独占大床的组合",
+    stock: "可订",
+    badge: "",
+    p1: 2378, p1Note: "含税总价（税前 ¥2,243）",
+    p2: 4756, p2Note: "税前 ¥4,486（按同税率折合含税约 ¥4,756）",
+    tripHost: "www.trip.com",
+    tripHotelId: "15944718",
+    tripLocale: "&locale=zh-HK"
+  },
+  {
+    idx: "10",
+    featured: false,
+    name: "隐居乡里·欢喜山民宿",
+    room: "欢喜独栋小院 / 三居麻将小院",
+    platform: "Trip.com",
+    score: "野奢独栋",
+    region: "south",
+    regionLabel: "汉中镇巴·秦巴山区（约4h）",
+    spec: "3卧4独卫 · 3张大床 · 120–160㎡ · 上限6人 · 独栋小院",
+    tags: ["私人温泉", "麻将", "茶室", "含早餐", "允许聚会*", "免费取消"],
+    policy: "*23:00–08:00 需静音；可带宠 ¥200/只；路程约4h建议住两晚",
+    stock: "剩 1–3 院",
+    badge: "适合两晚",
+    p1: 3665, p1Note: "含税总价（税前 ¥3,458）",
+    p2: 7330, p2Note: "含税总价（税前 ¥3,458/晚）",
+    tripHost: "www.trip.com",
+    tripHotelId: "127926458",
+    tripLocale: "&locale=zh-HK"
+  }
+];
+
+let state = { guests: 6, nights: 2, region: "all", sort: "rec" };
+
+function fmt(n) {
+  return "¥" + Math.round(n).toLocaleString("zh-CN");
+}
+
+function getBookingUrl(v) {
+  if (v.tripHotelId) {
+    const out = state.nights === 1 ? "2027-01-02" : "2027-01-03";
+    return `https://${v.tripHost}/hotels/detail/?hotelId=${v.tripHotelId}&checkIn=2027-01-01&checkOut=${out}&adult=${state.guests}&children=0&crn=1&curr=CNY${v.tripLocale}`;
+  }
+  return v.url;
+}
+
+function render() {
+  const grid = document.getElementById("cardGrid");
+  let list = VILLAS.filter(v => state.region === "all" || v.region === state.region);
+  if (state.sort === "price") {
+    list = [...list].sort((a, b) => (state.nights === 1 ? a.p1 - b.p1 : a.p2 - b.p2));
+  }
+
+  const nightTxt = state.nights === 1 ? "住一晚" : "住两晚";
+  document.getElementById("summaryText").textContent =
+    `共 ${list.length} 套可订房源 · 当前按 ${state.guests} 人 / ${nightTxt} 折算人均`;
+
+  grid.innerHTML = list.map(v => {
+    const total = state.nights === 1 ? v.p1 : v.p2;
+    const note = state.nights === 1 ? v.p1Note : v.p2Note;
+    const pp = Math.round(total / state.guests);
+    const url = getBookingUrl(v);
+    const extraBtn = v.extraUrl
+      ? `<a class="btn btn-ghost" href="${v.extraUrl}" target="_blank" rel="noopener">${v.extraLabel} ↗</a>`
+      : "";
+    const stockBadge = v.stock.includes("剩")
+      ? `<span class="badge b-left">${v.stock}</span>`
+      : `<span class="badge b-ok">${v.stock}</span>`;
+    const topBadge = v.badge ? `<span class="badge b-top">${v.badge}</span>` : "";
+
+    return `
+      <article class="card${v.featured ? " featured" : ""}">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-idx">#${v.idx}</span>
+              ${topBadge}
+              <span class="badge b-plat">${v.platform}</span>
+              <span class="badge b-score">${v.score}</span>
+              ${stockBadge}
+            </div>
+            <h3 class="title">${v.name}</h3>
+            <p class="room-name">${v.room}</p>
+          </div>
+        </div>
+
+        <div class="price-box">
+          <div class="pp-main">
+            <span class="pp-label">${state.guests}人 · ${nightTxt} 人均</span>
+            <div class="pp-num">${fmt(pp)}<small>/人</small></div>
+          </div>
+          <div class="total-side">
+            <div class="total-num">整栋 ${fmt(total)}</div>
+            <div class="price-note">${note}</div>
+          </div>
+        </div>
+
+        <div class="pp-strip">
+          ${[4, 5, 6].map(g => `
+            <div class="pp-pill${g === state.guests ? " active" : ""}">
+              ${g}人均摊<strong>${fmt(total / g)}</strong>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="kv">
+          <div><span class="k">位置</span>${v.regionLabel}</div>
+          <div><span class="k">户型</span>${v.spec}</div>
+          <div><span class="k">规则</span>${v.policy}</div>
+        </div>
+
+        <div class="tags">
+          ${v.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+        </div>
+
+        <div class="card-actions">
+          <a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">查看实时房态 / 去预订 ↗</a>
+          ${extraBtn}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function bindSeg(id, key, parseNum) {
+  document.getElementById(id).addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state[key] = parseNum ? Number(btn.dataset[key]) : btn.dataset[key];
+    render();
+  });
+}
+
+bindSeg("guestSeg", "guests", true);
+bindSeg("nightSeg", "nights", true);
+bindSeg("sortSeg", "sort", false);
+
+document.getElementById("regionChips").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  document.querySelectorAll("#regionChips button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  state.region = btn.dataset.region;
+  render();
+});
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+document.getElementById("copyShareBtn").addEventListener("click", async () => {
+  const url = location.href;
+  const text = [
+    "2027 元旦（1.1–1.3）陕西温泉别墅候选清单来了，点开可以自己切换 4/5/6 人、住1晚/2晚算人均，也能直接跳预订页：",
+    url,
+    "",
+    "前三推荐：",
+    "1. 太白山春不晚私汤（9.4分，207㎡三居独院，私汤+麻将+火锅/烧烤）：1晚含税 ¥2,032 / 2晚含税 ¥3,920",
+    "2. 太白山·山岚私汤（9.7分，含6早+下午茶+私汤不限次）：2晚含税 ¥4,028",
+    "3. 咸阳茯茶镇·福来花开（距西安约50min，私汤+棋牌三居）：2晚含税 ¥2,790"
+  ].join("\n");
+
+  const btn = document.getElementById("copyShareBtn");
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.classList.add("done");
+    btn.textContent = "已复制！直接去微信群粘贴即可";
+    showToast("分享文案已复制");
+    setTimeout(() => {
+      btn.classList.remove("done");
+      btn.textContent = "复制微信群分享文案（含当前链接）";
+    }, 2400);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("分享文案已复制");
+  }
+});
+
+render();
+</script>
+</body>
+</html>
